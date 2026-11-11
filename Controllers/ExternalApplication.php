@@ -11,7 +11,7 @@ class ExternalApplication extends \Common\PageStandardController
     {
         $this->will('ExternalApplication', 'show');
         $this->addView('ExternalApplication', 'ExternalApplicationList');
-        $this->pushBreadcrumb(['title' => 'ExternalApplication', 'url' => '/ExternalApplication']);
+        $this->pushBreadcrumb(['title' => t('ExternalApplication.menu'), 'url' => '/ExternalApplication']);
     }
 
     /**
@@ -23,7 +23,7 @@ class ExternalApplication extends \Common\PageStandardController
         $this->will('ExternalApplication', 'edit');
         $permissionsStructure = Permissions::readStructure();
         $this->addView('ExternalApplication', 'ExternalApplicationEdit', ['type' => 'edit', 'permissionsStructure' => $permissionsStructure]);
-        $this->pushBreadcrumb(['title' => 'Edycja', 'url' => '/ExternalApplication/edit/'.$id]);
+        $this->pushBreadcrumb(['title' => t('CommonBase.breadcrumb.edit'), 'url' => '/ExternalApplication/edit/'.$id]);
     }
 
     function edit_data(int $id)
@@ -44,8 +44,8 @@ class ExternalApplication extends \Common\PageStandardController
         $this->will('ExternalApplication', 'add');
         $permissionsStructure = Permissions::readStructure();
         $this->addView('ExternalApplication', 'ExternalApplicationEdit', ['type' => 'add', 'permissionsStructure' => $permissionsStructure]);
-        $this->pushBreadcrumb(['title' => 'ExternalApplication', 'url' => '/ExternalApplication']);
-        $this->pushBreadcrumb(['title' => 'Dodaj', 'url' => '/ExternalApplication/add']);
+        $this->pushBreadcrumb(['title' => t('ExternalApplication.menu'), 'url' => '/ExternalApplication']);
+        $this->pushBreadcrumb(['title' => t('CommonBase.breadcrumb.add'), 'url' => '/ExternalApplication/add']);
     }
 
     function show(int $id)
@@ -56,8 +56,8 @@ class ExternalApplication extends \Common\PageStandardController
         if ($item == null)
             throw new NotFoundException();
         $this->addView('ExternalApplication', 'ExternalApplicationShow', ['item' => $item]);
-        $this->pushBreadcrumb(['title' => 'ExternalApplication', 'url' => '/ExternalApplication']);
-        $this->pushBreadcrumb(['title' => 'Pokaż', 'url' => '/ExternalApplication/show/'.$id]);
+        $this->pushBreadcrumb(['title' => t('ExternalApplication.menu'), 'url' => '/ExternalApplication']);
+        $this->pushBreadcrumb(['title' => t('CommonBase.breadcrumb.show'), 'url' => '/ExternalApplication/show/'.$id]);
     }
 
 }
