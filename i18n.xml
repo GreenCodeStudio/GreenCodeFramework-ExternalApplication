@@ -50,5 +50,19 @@
             <value lang="cs">Token</value>
             <value lang="ua">Токен</value>
         </node>
+        <node name="api">
+            <value lang="en">API (Application Programming Interface)</value>
+            <value lang="pl">API (Interfejs Programowania Aplikacji)</value>
+            <value lang="de">API (Anwendungsprogrammierschnittstelle)</value>
+            <value lang="cs">API (Rozhraní pro programování aplikací)</value>
+            <value lang="ua">API (Інтерфейс програмування додатків)</value>
+        </node>
+        <node name="mcp">
+            <value lang="en">MCP (Model Context Protocol)</value>
+            <value lang="pl">MCP (Model Context Protocol)</value>
+            <value lang="de">MCP (Model Context Protocol)</value>
+            <value lang="cs">MCP (Model Context Protocol)</value>
+            <value lang="ua">MCP (Model Context Protocol)</value>
+        </node>
     </node>
 </root>

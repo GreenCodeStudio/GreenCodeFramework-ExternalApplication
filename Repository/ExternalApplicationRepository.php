@@ -58,11 +58,21 @@ class ExternalApplicationRepository extends \Core\Repository
 
     public function getByToken(string $token)
     {
-        return DB::get("SELECT ea.*
+        $item = DB::get("SELECT ea.*
 FROM external_application ea
     JOIN  external_application_token eat ON eat.id_external_application = ea.id
     WHERE token = ?", [$token])[0] ?? null;
+
+        if (!empty($item)) {
+            $item->permissions = [];
+            $permissionsArray = DB::getArray("SELECT * FROM external_application_permission eap WHERE eap.id_external_application = ?", [$item->id]);
+            foreach ($permissionsArray as $row) {
+                $item->permissions[$row['group']][$row['name']] = true;
+            }
+        }
+        return $item;
     }
+
     public function insertToken($data)
     {
         DB::insert('external_application_token', $data);

@@ -4,6 +4,7 @@ namespace ExternalApplication\Controllers;
 
 use Authorization\Permissions;
 use Core\Exceptions\NotFoundException;
+
 class ExternalApplication extends \Common\PageStandardController
 {
 
@@ -55,7 +56,10 @@ class ExternalApplication extends \Common\PageStandardController
         $item = $ExternalApplication->getById($id);
         if ($item == null)
             throw new NotFoundException();
-        $this->addView('ExternalApplication', 'ExternalApplicationShow', ['item' => $item]);
+        $this->addView('ExternalApplication', 'ExternalApplicationShow', [
+            'item' => $item,
+            'rootLink' => (($_SERVER['HTTPS'] ?? false) ? 'https' : 'http').'://'.$_SERVER['HTTP_HOST']
+        ]);
         $this->pushBreadcrumb(['title' => t('ExternalApplication.menu'), 'url' => '/ExternalApplication']);
         $this->pushBreadcrumb(['title' => t('CommonBase.breadcrumb.show'), 'url' => '/ExternalApplication/show/'.$id]);
     }
