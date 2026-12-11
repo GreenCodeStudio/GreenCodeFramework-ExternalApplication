@@ -24,8 +24,19 @@ class ExternalApplicationRepository extends \Core\Repository
         $item = DB::get("SELECT ea.*, (SELECT json_arrayagg(json_object('id', eat.id, 'token', eat.token)) FROM external_application_token eat WHERE eat.id_external_application = ea.id) as tokens FROM external_application ea WHERE ea.id = ?", [$id])[0] ?? null;
         if ($item != null) {
             $item->tokens = json_decode($item->tokens ?? '[]');
+            $item->permission = $this->getPermissions($item->id);
         }
         return $item;
+    }
+
+    public function getPermissions(int $applicationId)
+    {
+        $data = DB::getArray("SELECT * FROM external_application_permission eap WHERE id_external_application = ?", [$applicationId]);
+        $ret = [];
+        foreach ($data as $row) {
+            $ret[$row['group']][$row['name']] = true;
+        }
+        return $ret;
     }
 
     public function getDataTable($options)
@@ -76,5 +87,16 @@ FROM external_application ea
     public function insertToken($data)
     {
         DB::insert('external_application_token', $data);
+    }
+
+    public function updatePermissions(int $id, array $permissions)
+    {
+        DB::beginTransaction();
+        DB::query("DELETE FROM external_application_permission WHERE id_external_application = ?", [$id]);
+        foreach ($permissions as &$x) {
+            $x['id_external_application'] = $id;
+        }
+        DB::insertMultiple('external_application_permission', $permissions);
+        DB::commit();
     }
 }

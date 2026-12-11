@@ -25,6 +25,14 @@ class ExternalApplication extends \Core\BussinesLogic
 
         $filtered = $this->filterData($data);
         $this->defaultDB->update($id, $filtered);
+
+        $permissions = [];
+        foreach ($data->permission as $group => $groupContent) {
+            foreach ($groupContent as $name => $permission) {
+                $permissions[] = ['group' => $group, 'name' => $name];
+            }
+        }
+        $this->defaultDB->updatePermissions($id, $permissions);
         \Core\WebSocket\Sender::sendToUsers(["ExternalApplication", "ExternalApplication", "Update", $id]);
     }
 
@@ -44,6 +52,7 @@ class ExternalApplication extends \Core\BussinesLogic
 
         \Core\WebSocket\Sender::sendToUsers(["ExternalApplication", "ExternalApplication", "Insert", $id]);
     }
+
     public function generateNewToken(int $applicationId)
     {
         $token = bin2hex(random_bytes(24));
