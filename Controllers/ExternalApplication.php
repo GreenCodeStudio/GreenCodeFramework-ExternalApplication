@@ -11,7 +11,11 @@ class ExternalApplication extends \Common\PageStandardController
     function index()
     {
         $this->will('ExternalApplication', 'show');
-        $this->addView('ExternalApplication', 'ExternalApplicationList');
+        $this->addView('ExternalApplication', 'ExternalApplicationList',[
+            'apiLink' => (($_SERVER['HTTPS'] ?? false) ? 'https' : 'http').'://'.$_SERVER['HTTP_HOST'].'/api/',
+            'mcpLink' => (($_SERVER['HTTPS'] ?? false) ? 'https' : 'http').'://'.$_SERVER['HTTP_HOST'].'/mcp/',
+            'appName' => $this->getPageTitle()
+        ]);
         $this->pushBreadcrumb(['title' => t('ExternalApplication.menu'), 'url' => '/ExternalApplication']);
     }
 

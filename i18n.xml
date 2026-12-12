@@ -7,6 +7,7 @@
         <value lang="cs">Externí aplikace</value>
         <value lang="ua">Зовнішні додатки</value>
     </node>
+
     <node name="ExternalApplication">
         <node name="id">
             <value lang="en">id</value>
@@ -28,11 +29,16 @@
             <value lang="ua">Власні зовнішні додатки</value>
         </node>
         <node name="description">
-            <value lang="pl">Aplikacje mające dostęp do API</value>
-            <value lang="en">Applications having access to API</value>
-            <value lang="de">Anwendungen mit Zugriff auf die API</value>
-            <value lang="cs">Aplikace s přístupem k API</value>
-            <value lang="ua">Додатки, що мають доступ до API</value>
+
+            <node name="1">
+                <value lang="pl">Zewnętrzne aplikacje mogą korzystać z apliakcji #0 za pomocą REST API (Application Programming Interface). Dostępna jest też dokumentacja w formie OpenApi (Swagger).</value>
+            </node>
+            <node name="2">
+                <value lang="pl">Modele AI (np. ChatGPT, Cloude) mogą korzystać z MCP (Model Context Protocol). Aplikacja #0 wspiera standard MCP 2026-07-28.</value>
+            </node>
+            <node name="3">
+                <value lang="pl">Zarówno API jak i MCP dają dostęp do tych samych zasobów, udostepniają te same akcje do wykonania i zwracają te same dane. W obu wypadkach zewnętrzna aplikacja musi uwierzytelnić się tokenem. Aby wygenerować token dodaj nową aplikację zewnętrzną i wybierz uprawnienia, które ma mieć ta aplikacja.</value>
+            </node>
         </node>
     </node>
     <node name="ExternalApplicationToken">

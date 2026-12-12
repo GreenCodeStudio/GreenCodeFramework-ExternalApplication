@@ -17,14 +17,17 @@
         <div class="pseudoLabel">
             <span>{{t("ExternalApplication.ExternalApplicationToken.token")}}:</span>
             <strong>{{token.token}}</strong>
+            <button class="copyBtn"><span class="icon-copy"></span></button>
         </div>
         <div class="pseudoLabel">
             <span>{{t("ExternalApplication.ExternalApplicationToken.api")}}:</span>
-            <strong>{{rootLink}}/api</strong>
+            <strong>{{rootLink}}/api/?authorization={{token.token}}</strong>
+            <button class="copyBtn"><span class="icon-copy"></span></button>
         </div>
         <div class="pseudoLabel">
             <span>{{t("ExternalApplication.ExternalApplicationToken.mcp")}}:</span>
             <strong>{{rootLink}}/mcp?authorization={{token.token}}</strong>
+            <button class="copyBtn"><span class="icon-copy"></span></button>
         </div>
     </:foreach>
 </section>

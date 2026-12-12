@@ -28,13 +28,13 @@ export class index {
                     href: "/ExternalApplication/edit/" + rows[0].id,
                     main: true
                 });
-                if(rows[0].token)
-                ret.push({
-                    name: 'Swagger',
-                    icon: 'icon-show',
-                    href: "/ApiDocs/?key=" + rows[0].token,
-                    main: true
-                });
+                if (rows[0].token)
+                    ret.push({
+                        name: 'Swagger',
+                        icon: 'icon-show',
+                        href: "/ApiDocs/?key=" + rows[0].token,
+                        main: true
+                    });
             }
             if (mode != 'row') {
                 ret.push({
@@ -47,6 +47,10 @@ export class index {
         }
         container.append(objectsList);
         objectsList.refresh();
+        page.querySelectorAll('.copyBtn').forEach(b => b.onclick = e => {
+            navigator.clipboard.writeText(e.currentTarget.parentNode.querySelector('strong').textContent)
+        });
+
     }
 }
 
@@ -77,5 +81,13 @@ export class add {
             }, "Zapisywanie", "Zapisano");
             pageManager.goto('/ExternalApplication');
         }
+    }
+}
+
+export class show {
+    constructor(page) {
+        page.querySelectorAll('.copyBtn').forEach(b => b.onclick = e => {
+            navigator.clipboard.writeText(e.currentTarget.parentNode.querySelector('strong').textContent)
+        });
     }
 }
